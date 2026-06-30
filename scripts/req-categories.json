@@ -1,0 +1,44 @@
+﻿{
+  "title": "商品分类",
+  "icon": "FolderOutlined",
+  "sort": 2,
+  "schema": {
+    "x-component": "Page",
+    "properties": {
+      "card": {
+        "x-component": "CardItem",
+        "properties": {
+          "block": {
+            "x-decorator-props": {
+              "collection": "product_categories",
+              "params": { "tree": true, "pageSize": 100 },
+              "action": "list"
+            },
+            "x-component": "TableV2",
+            "x-use-component-props": "useTableBlockProps",
+            "properties": {
+              "actions": {
+                "x-component": "ActionBar",
+                "properties": {
+                  "add": {
+                    "x-component": "Action",
+                    "title": "添加分类",
+                    "x-component-props": { "icon": "PlusOutlined", "type": "primary" },
+                    "type": "void"
+                  }
+                },
+                "type": "void"
+              }
+            },
+            "type": "void",
+            "x-decorator": "TableBlockProvider",
+            "x-component-props": { "rowKey": "id" }
+          }
+        },
+        "type": "void"
+      }
+    },
+    "type": "void"
+  },
+  "type": "page"
+}

@@ -59,9 +59,10 @@ function getDiffFiles() {
     exec('git diff --cached --name-only --diff-filter=ACM', (error, stdout, stderr) => {
       if (error) {
         reject(error);
+        return;
       }
       if (stderr) {
-        reject(stderr);
+        process.stderr.write(stderr);
       }
       resolve(stdout.split('\n').filter(Boolean));
     });
@@ -73,9 +74,10 @@ function gitAddFiles(files) {
     exec(`git add ${files.join(' ')}`, (error, stdout, stderr) => {
       if (error) {
         reject(error);
+        return;
       }
       if (stderr) {
-        reject(stderr);
+        process.stderr.write(stderr);
       }
       resolve(stdout);
     });
@@ -108,4 +110,7 @@ async function main() {
   await gitAddFiles(validFiles);
 }
 
-main();
+main().catch((err) => {
+  console.error('addLicense error:', err);
+  process.exit(1);
+});

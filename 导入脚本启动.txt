@@ -1,0 +1,1 @@
+终端输入：node scripts/import-fast.js json文件存放路径

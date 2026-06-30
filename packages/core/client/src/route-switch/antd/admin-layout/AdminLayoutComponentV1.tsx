@@ -76,24 +76,8 @@ const className3 = css`
 `;
 
 const NocoBaseLogo = observer(() => {
-  const { token } = antdTheme.useToken();
-  const customToken = token as CustomToken;
-  const result = useSystemSettings();
-  const { t } = useTranslation('lm-collections');
-  const fontSizeStyle = useMemo(() => ({ fontSize: customToken.fontSizeHeading3 }), [customToken.fontSizeHeading3]);
-
-  const hasLogo = result?.data?.data?.logo?.url;
-  const logo = hasLogo ? (
-    <img className={className2} src={result?.data?.data?.logo?.url} />
-  ) : (
-    <span style={fontSizeStyle} className={className3}>
-      {t(result?.data?.data?.title)}
-    </span>
-  );
-
-  return (
-    <div className={hasLogo ? className1WithFixedWidth : className1WithAutoWidth}>{result?.loading ? null : logo}</div>
-  );
+  console.log('[NocoBaseLogo] rendering - returning null');
+  return null;
 });
 
 const resetStyle = css`
@@ -752,11 +736,7 @@ export const AdminLayoutComponent = observer((props: any) => {
               location={location}
               route={route}
               actionsRender={actionsRender}
-              logo={
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <NocoBaseLogo />
-                </div>
-              }
+              logo={false}
               appList={appList}
               appListRender={appListRender}
               title={''}

@@ -1,0 +1,55 @@
+﻿{
+  "type": "void",
+  "x-component": "Page",
+  "properties": {
+    "grid": {
+      "type": "void",
+      "x-component": "Grid",
+      "x-component-props": { "cols": 1 },
+      "properties": {
+        "tableBlock": {
+          "type": "void",
+          "x-component": "Grid.GridItem",
+          "properties": {
+            "table": {
+              "type": "void",
+              "x-decorator": "TableBlockProvider",
+              "x-decorator-props": {
+                "collection": "product_categories",
+                "action": "list",
+                "params": { "pageSize": 100, "tree": true }
+              },
+              "x-component": "CardItem",
+              "properties": {
+                "catTable": {
+                  "type": "void",
+                  "x-component": "TableV2",
+                  "x-use-component-props": "useTableBlockProps",
+                  "x-component-props": { "rowKey": "id" },
+                  "properties": {
+                    "actions": {
+                      "type": "void",
+                      "x-component": "ActionBar",
+                      "properties": {
+                        "addBtn": {
+                          "type": "void",
+                          "title": "添加分类",
+                          "x-component": "Action",
+                          "x-component-props": {
+                            "type": "primary",
+                            "icon": "PlusOutlined",
+                            "useAction": "{{ useCreateAction }}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

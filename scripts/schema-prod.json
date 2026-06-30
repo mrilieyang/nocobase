@@ -1,0 +1,57 @@
+﻿{
+  "type": "void",
+  "x-component": "Page",
+  "x-index": 1,
+  "properties": {
+    "grid": {
+      "type": "void",
+      "x-component": "Grid",
+      "x-component-props": { "cols": 1 },
+      "properties": {
+        "tableBlock": {
+          "type": "void",
+          "x-component": "Grid.GridItem",
+          "properties": {
+            "table": {
+              "type": "void",
+              "x-decorator": "TableBlockProvider",
+              "x-decorator-props": {
+                "collection": "products",
+                "action": "list",
+                "params": { "pageSize": 20, "appends": ["category", "supplier"] }
+              },
+              "x-component": "CardItem",
+              "properties": {
+                "productsTable": {
+                  "type": "void",
+                  "x-component": "TableV2",
+                  "x-use-component-props": "useTableBlockProps",
+                  "x-component-props": { "rowKey": "id" },
+                  "properties": {
+                    "actions": {
+                      "type": "void",
+                      "x-component": "ActionBar",
+                      "x-component-props": { "style": { "marginBottom": 16 } },
+                      "properties": {
+                        "addBtn": {
+                          "type": "void",
+                          "title": "添加商品",
+                          "x-component": "Action",
+                          "x-component-props": {
+                            "type": "primary",
+                            "icon": "PlusOutlined",
+                            "useAction": "{{ useCreateAction }}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

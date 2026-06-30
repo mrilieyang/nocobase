@@ -10,7 +10,6 @@
 import React, { forwardRef, useEffect, useRef, useCallback, MutableRefObject } from 'react';
 import * as echarts from 'echarts';
 import type { EChartsType, EChartsOption } from 'echarts';
-import './chartBlock.css';
 
 interface Props {
   option: EChartsOption;

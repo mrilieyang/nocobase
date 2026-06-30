@@ -7,7 +7,7 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { useAPIClient, useCurrentUserContext } from '@nocobase/client';
+import { useAPIClient } from '@nocobase/client';
 import React, { useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from '@formily/react';
@@ -40,14 +40,17 @@ export function useRedirect(next = '/admin') {
 export const useSignIn = (authenticator: string) => {
   const form = useForm();
   const api = useAPIClient();
-  const redirect = useRedirect();
-  const { refreshAsync } = useCurrentUserContext();
   return {
     async run() {
       await form.submit();
       await api.auth.signIn(form.values, authenticator);
-      await refreshAsync();
-      redirect();
+      // 整页刷新跳转，确保用户状态完全重建，避免第一次跳转失败
+      const target = new URLSearchParams(window.location.search).get('redirect') || '/admin';
+      if (shouldUseHardRedirect(target)) {
+        window.location.replace(target);
+      } else {
+        window.location.href = target;
+      }
     },
   };
 };

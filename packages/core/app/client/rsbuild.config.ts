@@ -162,6 +162,7 @@ export default defineConfig(({ command }) => {
       ],
     },
     output: {
+      cssExtract: isBuild ? {} : false,
       target: 'web',
       distPath: {
         root: path.resolve(__dirname, '../dist/client'),

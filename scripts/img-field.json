@@ -1,0 +1,9 @@
+﻿{
+  "interface": "input",
+  "uiSchema": {
+    "x-component": "Image",
+    "title": "商品图片",
+    "x-component-props": { "style": { "objectFit": "cover" }, "width": 80, "height": 80 },
+    "type": "string"
+  }
+}

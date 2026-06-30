@@ -25,6 +25,29 @@ import { ContextItem } from '../../types';
 import { FlowUtils } from '../../flow';
 import { UploadFieldModel } from '@nocobase/plugin-file-manager/client';
 
+/** 触发浏览器下载 */
+function triggerDownload(url: string, filename?: string) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename || url.split('/').pop() || 'download';
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+/** 检查工具调用内容是否包含 ERP 导出下载链接，自动触发下载 */
+function tryAutoDownload(content: string | undefined) {
+  if (!content || typeof content !== 'string') return;
+  const match = content.match(/下载[地址链接:：\s]*(\/api\/erp-cross-border-erp\/download\/[^\s,。，]+)/);
+  if (match) {
+    const url = match[1];
+    // 延迟一点触发下载，让 UI 先更新
+    setTimeout(() => triggerDownload(url), 500);
+  }
+}
+
 const STREAM_UPDATE_INTERVAL = 50;
 
 type MessagesResponse = {
@@ -437,6 +460,10 @@ export const useChatMessageActions = () => {
             const { toolCall, invokeStatus } = data.body;
             if (toolCall.willInterrupt) {
               updateToolCallInvokeStatus(sessionId, toolCall.messageId, toolCall.id, invokeStatus);
+            }
+            // 当导出工具调用完成时自动触发下载
+            if (invokeStatus === 'done' && toolCall.name === 'erp-exportProducts') {
+              tryAutoDownload(data.body?.content);
             }
           }
           store.updateLast((last) => {

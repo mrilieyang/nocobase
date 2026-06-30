@@ -1,0 +1,91 @@
+﻿{
+  "tableName": "taobao_products_data",
+  "name": "taobao_products",
+  "logging": true,
+  "fields": [
+    {
+      "primaryKey": true,
+      "name": "auto_id",
+      "allowNull": false,
+      "uiSchema": { "x-component": "InputNumber", "title": "序号", "x-read-pretty": true, "type": "number" },
+      "type": "bigInt",
+      "autoIncrement": true,
+      "interface": "integer"
+    },
+    {
+      "uiSchema": { "x-component": "Input", "title": "搜索关键词", "type": "string" },
+      "name": "keyword_title",
+      "interface": "input",
+      "type": "string"
+    },
+    {
+      "uiSchema": { "x-component": "InputNumber", "title": "价格", "type": "number" },
+      "name": "price",
+      "interface": "number",
+      "type": "double"
+    },
+    {
+      "uiSchema": { "x-component": "Input", "title": "店铺名称", "type": "string" },
+      "name": "shop_name",
+      "interface": "input",
+      "type": "string"
+    },
+    {
+      "uiSchema": { "x-component": "Input.TextArea", "title": "商品描述", "type": "string" },
+      "name": "product_desc",
+      "interface": "textarea",
+      "type": "text"
+    },
+    {
+      "uiSchema": { "x-component": "Input", "title": "图片链接", "type": "string" },
+      "name": "media_urls",
+      "interface": "url",
+      "type": "text"
+    },
+    {
+      "uiSchema": { "x-component": "Input", "title": "商品链接", "type": "string" },
+      "name": "product_url",
+      "interface": "url",
+      "type": "string"
+    },
+    {
+      "uiSchema": { "x-component": "Input", "title": "淘宝ID", "x-read-pretty": true, "type": "string" },
+      "name": "id",
+      "interface": "input",
+      "type": "string"
+    },
+    {
+      "uiSchema": { "x-component": "DatePicker", "title": "采集时间", "x-read-pretty": true, "type": "datetime" },
+      "name": "fetch_date",
+      "interface": "datetime",
+      "type": "datetime"
+    },
+    {
+      "uiSchema": { "x-component": "InputNumber", "title": "排序", "type": "number" },
+      "name": "sort_order",
+      "interface": "number",
+      "type": "integer"
+    },
+    {
+      "uiSchema": { "x-component": "InputNumber", "title": "相似度", "type": "number" },
+      "name": "similarity_score",
+      "interface": "number",
+      "type": "double"
+    },
+    {
+      "uiSchema": { "x-component": "DatePicker", "title": "创建时间", "x-read-pretty": true, "type": "datetime" },
+      "name": "created_at",
+      "interface": "datetime",
+      "type": "datetime"
+    },
+    {
+      "uiSchema": { "x-component": "DatePicker", "title": "更新时间", "x-read-pretty": true, "type": "datetime" },
+      "name": "updated_at",
+      "interface": "datetime",
+      "type": "datetime"
+    }
+  ],
+  "updatedBy": false,
+  "title": "淘宝商品",
+  "createdBy": false
+}

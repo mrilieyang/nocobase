@@ -10,6 +10,7 @@
 import { usePlugin } from '@nocobase/client-v2';
 import { Empty, Space, Spin, Tabs } from 'antd';
 import React, { lazy, Suspense, useContext, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { AuthenticatorsContext, type Authenticator } from '../authenticator';
 import { useDocumentTitle } from '../hooks';
 import { useAuthTranslation, useT } from '../locale';
@@ -107,6 +108,9 @@ export default function SignInPage() {
           {buttons}
         </Space>
       ) : null}
+      <div style={{ textAlign: 'center', marginTop: 16 }}>
+        <Link to="/forgot-password">{t('Forgot Password?')}</Link>
+      </div>
     </Space>
   );
 }

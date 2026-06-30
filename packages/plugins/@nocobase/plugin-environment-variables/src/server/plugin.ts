@@ -197,6 +197,10 @@ export class PluginEnvironmentVariablesServer extends Plugin {
 
   async loadVariables() {
     const repository = this.db.getRepository('environmentVariables');
+    if (!repository) {
+      this.app.log.warn('environmentVariables collection not registered, skipping loadVariables');
+      return;
+    }
     const r = await repository.collection.existsInDb();
     if (!r) {
       return;

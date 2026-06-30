@@ -7,9 +7,10 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
+import { css } from '@emotion/css';
 import { useCurrentDocumentTitle, usePlugin, useViewport } from '@nocobase/client';
 import React, { useContext, createContext, FunctionComponent, createElement } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams, Link } from 'react-router-dom';
 import AuthPlugin, { AuthOptions } from '..';
 import { useAuthenticator } from '../authenticator';
 
@@ -60,5 +61,72 @@ export const SignUpPage = () => {
   if (!signUpForms[authType]) {
     return <Navigate to="/not-found" replace={true} />;
   }
-  return createElement(signUpForms[authType], { authenticatorName: name });
+  return (
+    <div
+      className={css`
+        .ant-btn-primary {
+          height: 42px;
+          font-size: 15px;
+          border-radius: 8px;
+          background: linear-gradient(135deg, #333, #555);
+          border: none;
+          color: #fff;
+          font-weight: 500;
+          letter-spacing: 0.5px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+          &:hover {
+            background: linear-gradient(135deg, #222, #444) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+          }
+          &:active {
+            background: linear-gradient(135deg, #111, #333) !important;
+          }
+        }
+        .ant-input,
+        .ant-input-password {
+          border-radius: 6px;
+          padding: 7px 12px;
+          border-color: #e0e0e0;
+          transition: all 0.2s;
+          &:hover {
+            border-color: #888;
+          }
+          &:focus {
+            border-color: #555;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+          }
+        }
+        .ant-input-password .ant-input {
+          border-radius: 0;
+          &:focus {
+            box-shadow: none;
+          }
+        }
+        .ant-form-item {
+          margin-bottom: 18px;
+        }
+        .ant-form-item-label label {
+          font-size: 13px;
+          font-weight: 500;
+          color: #333;
+        }
+        a {
+          color: #555;
+          font-size: 13px;
+          &:hover {
+            color: #111;
+          }
+        }
+      `}
+    >
+      {createElement(signUpForms[authType], { authenticatorName: name })}
+      <div style={{ textAlign: 'center', marginTop: 18, borderTop: '1px solid #f0f0f0', paddingTop: 18 }}>
+        <span style={{ fontSize: 12, color: '#999' }}>已有账号? </span>
+        <Link to="/signin" style={{ fontWeight: 500 }}>
+          返回登录
+        </Link>
+      </div>
+    </div>
+  );
 };

@@ -69,19 +69,10 @@ const getPasswordForm = ({ showForgotPassword }: { showForgotPassword?: boolean 
       'x-component-props': {
         style: {
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
         },
       },
       properties: {
-        signUp: {
-          type: 'void',
-          'x-component': 'Link',
-          'x-component-props': {
-            to: '{{ signUpLink }}',
-          },
-          'x-content': '{{t("Create an account")}}',
-          'x-visible': '{{ allowSignUp }}',
-        },
         forgotPassword: {
           type: 'void',
           'x-component': 'Link',

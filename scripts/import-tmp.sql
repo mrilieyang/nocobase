@@ -1,0 +1,31 @@
+
+DROP TABLE IF EXISTS nocobase.amazon_products;
+CREATE TABLE nocobase.amazon_products (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  `product_id` VARCHAR(500),
+  `asin` VARCHAR(500),
+  `standard_price` DOUBLE,
+  `quantity` INT,
+  `ship_type` VARCHAR(500),
+  `status` VARCHAR(500),
+  `delivery_info` VARCHAR(500),
+  `delivery_time` VARCHAR(500),
+  `product_url` VARCHAR(500),
+  `country` VARCHAR(500),
+  `stock_info` VARCHAR(500),
+  `msrp` DOUBLE,
+  `region` VARCHAR(500),
+  `brand` VARCHAR(500),
+  `return_policy` VARCHAR(500),
+  `has_cart` VARCHAR(500),
+  `is_self_operated` VARCHAR(500),
+  `is_available` VARCHAR(500),
+  `shipping_fee` DOUBLE,
+  `rating` VARCHAR(500),
+  `title` TEXT,
+  `image_url` TEXT,
+  `seller_name` VARCHAR(500),
+  `is_parent` VARCHAR(500),
+  `remark` TEXT,
+  `catalog_name` JSON
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

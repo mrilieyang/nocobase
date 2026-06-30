@@ -1,0 +1,11 @@
+﻿{
+  "uiSchema": {
+    "x-component": "Preview",
+    "title": "商品图片",
+    "x-component-props": { "height": 100, "width": 100 },
+    "x-read-pretty": true,
+    "type": "string"
+  },
+  "interface": "attachment",
+  "type": "text"
+}

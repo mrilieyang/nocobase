@@ -1,0 +1,41 @@
+﻿{
+  "parentId": 370288835297280,
+  "title": "商品管理",
+  "icon": "TagOutlined",
+  "sort": 1,
+  "schema": {
+    "x-component": "Page",
+    "properties": {
+      "card": {
+        "x-component": "CardItem",
+        "properties": {
+          "block": {
+            "x-decorator-props": { "collection": "products", "params": { "pageSize": 20 }, "action": "list" },
+            "x-component": "TableV2",
+            "x-use-component-props": "useTableBlockProps",
+            "properties": {
+              "actions": {
+                "x-component": "ActionBar",
+                "properties": {
+                  "add": {
+                    "x-component": "Action",
+                    "title": "添加商品",
+                    "x-component-props": { "icon": "PlusOutlined", "type": "primary" },
+                    "type": "void"
+                  }
+                },
+                "type": "void"
+              }
+            },
+            "type": "void",
+            "x-decorator": "TableBlockProvider",
+            "x-component-props": { "rowKey": "id" }
+          }
+        },
+        "type": "void"
+      }
+    },
+    "type": "void"
+  },
+  "type": "page"
+}

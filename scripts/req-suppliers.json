@@ -1,0 +1,40 @@
+﻿{
+  "title": "供应商管理",
+  "icon": "TeamOutlined",
+  "sort": 3,
+  "schema": {
+    "x-component": "Page",
+    "properties": {
+      "card": {
+        "x-component": "CardItem",
+        "properties": {
+          "block": {
+            "x-decorator-props": { "collection": "suppliers", "params": { "pageSize": 20 }, "action": "list" },
+            "x-component": "TableV2",
+            "x-use-component-props": "useTableBlockProps",
+            "properties": {
+              "actions": {
+                "x-component": "ActionBar",
+                "properties": {
+                  "add": {
+                    "x-component": "Action",
+                    "title": "添加供应商",
+                    "x-component-props": { "icon": "PlusOutlined", "type": "primary" },
+                    "type": "void"
+                  }
+                },
+                "type": "void"
+              }
+            },
+            "type": "void",
+            "x-decorator": "TableBlockProvider",
+            "x-component-props": { "rowKey": "id" }
+          }
+        },
+        "type": "void"
+      }
+    },
+    "type": "void"
+  },
+  "type": "page"
+}

@@ -85,16 +85,12 @@ const NocoBaseLogo = observer(() => {
   const fontSizeStyle = useMemo(() => ({ fontSize: customToken.fontSizeHeading3 }), [customToken.fontSizeHeading3]);
 
   const hasLogo = result?.data?.data?.logo?.url;
-  const logo = hasLogo ? (
-    <img className={className2} src={result?.data?.data?.logo?.url} />
-  ) : (
-    <span style={fontSizeStyle} className={className3}>
-      {t(result?.data?.data?.title)}
-    </span>
-  );
+  if (!hasLogo) return null;
 
   return (
-    <div className={hasLogo ? className1WithFixedWidth : className1WithAutoWidth}>{result?.loading ? null : logo}</div>
+    <div className={className1WithFixedWidth}>
+      <img className={className2} src={result?.data?.data?.logo?.url} />
+    </div>
   );
 });
 

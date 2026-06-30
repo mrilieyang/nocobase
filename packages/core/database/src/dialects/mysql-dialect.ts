@@ -21,7 +21,7 @@ export class MysqlDialect extends BaseDialect {
         const m = /([\d+.]+)/.exec(v);
         return m[0];
       },
-      version: '>=8.0.17',
+      version: '>=8.0.12',
     };
   }
 

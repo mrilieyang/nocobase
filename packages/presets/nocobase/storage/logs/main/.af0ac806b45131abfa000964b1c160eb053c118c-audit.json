@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\Administrator\\Desktop\\erptest\\packages\\presets\\nocobase\\storage\\logs\\main\\.af0ac806b45131abfa000964b1c160eb053c118c-audit.json",
+    "files": [
+        {
+            "date": 1782372857494,
+            "name": "C:\\Users\\Administrator\\Desktop\\erptest\\packages\\presets\\nocobase\\storage\\logs\\main\\system_2026-06-25.log",
+            "hash": "44538c51eed22d10e6ee8c30710f0ad7de49b0898c6a7c2cf55a4b81ef16d56d"
+        }
+    ],
+    "hashType": "sha256"
+}
